@@ -78,6 +78,7 @@ scrape(options).then((result) => {});
 * [recursive](#recursive) - follow hyperlinks in html files
 * [maxRecursiveDepth](#maxrecursivedepth) - maximum depth for hyperlinks
 * [maxDepth](#maxdepth) - maximum depth for all dependencies
+* [maxFileSize](#maxfilesize) - maximum size of a resource in bytes
 * [request](#request) - custom options for http module [got](https://github.com/sindresorhus/got#options)
 * [subdirectories](#subdirectories) - subdirectories for file extensions
 * [defaultFilename](#defaultfilename) - filename for index page
@@ -145,6 +146,17 @@ The difference between [maxRecursiveDepth](#maxRecursiveDepth) and [maxDepth](#m
   > maxRecursiveDepth=1 AND html (depth 0) ⟶ html (depth 1) ⟶ img (depth 2)
 
   only html resources with depth 2 will be filtered out, last image will be downloaded
+
+#### maxFileSize
+Positive number, maximum allowed size of a resource in bytes. Resources bigger than that are skipped: the download is aborted as soon as the limit is exceeded (or immediately, if the `content-length` header already reports a bigger size), the resource is not saved, and references to it are left unchanged. Defaults to `null` - no maximum file size set.
+```javascript
+// skip files bigger than 500 KB
+scrape({
+  urls: ['http://example.com/'],
+  directory: '/path/to/save',
+  maxFileSize: 500 * 1024
+});
+```
 
 #### request
 Object, custom options for http module [got](https://github.com/sindresorhus/got#options) which is used inside website-scraper. Allows to set retries, cookies, userAgent, encoding, etc.
