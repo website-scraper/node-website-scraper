@@ -2,6 +2,7 @@ import * as chai from 'chai';
 chai.should();
 import sinon from 'sinon';
 import nock from 'nock';
+import { Readable } from 'stream';
 import request from '../../lib/request.js';
 
 describe('request', () => {
@@ -70,6 +71,67 @@ describe('request', () => {
 			const { response } = handlerStub.getCall(0).args[0];
 			Buffer.isBuffer(response.body).should.eql(true);
 			response.body.toString().should.eql('TEST BODY');
+		});
+	});
+
+	describe('maxFileSize', () => {
+		const url = 'http://example.com';
+		const options = { responseType: 'buffer' };
+
+		it('should return response if its size does not exceed maxFileSize', async () => {
+			const body = 'a'.repeat(100);
+			const scope = nock(url).get('/').reply(200, body, { 'content-length': '100' });
+
+			const result = await request.get({url, options, maxFileSize: 100});
+
+			scope.isDone().should.eql(true);
+			chai.expect(result.body).to.eql(body);
+		});
+
+		it('should return null if content-length exceeds maxFileSize', async () => {
+			const afterResponse = sinon.stub().resolves('');
+			const scope = nock(url).get('/').reply(200, 'a'.repeat(101), { 'content-length': '101' });
+
+			const result = await request.get({url, options, maxFileSize: 100, afterResponse});
+
+			scope.isDone().should.eql(true);
+			chai.expect(result).to.eql(null);
+			chai.expect(afterResponse.called).to.eql(false);
+		});
+
+		it('should return null if streamed body without content-length exceeds maxFileSize', async () => {
+			const afterResponse = sinon.stub().resolves('');
+			const chunks = Array.from({length: 10}, () => Buffer.alloc(50, 'a'));
+			const scope = nock(url).get('/').reply(200, () => Readable.from(chunks));
+
+			const result = await request.get({url, options, maxFileSize: 120, afterResponse});
+
+			scope.isDone().should.eql(true);
+			chai.expect(result).to.eql(null);
+			chai.expect(afterResponse.called).to.eql(false);
+		});
+
+		it('should not limit response size if maxFileSize is not set', async () => {
+			const body = 'a'.repeat(1000);
+			nock(url).get('/').reply(200, body, { 'content-length': '1000' });
+
+			const result = await request.get({url, options});
+
+			chai.expect(result.body).to.eql(body);
+		});
+
+		it('should still respect signal passed in request options', async () => {
+			const abortController = new AbortController();
+			abortController.abort();
+			nock(url).get('/').reply(200, 'body');
+
+			let error;
+			try {
+				await request.get({url, options: {...options, signal: abortController.signal}, maxFileSize: 100});
+			} catch (err) {
+				error = err;
+			}
+			chai.expect(error).to.be.instanceOf(Error);
 		});
 	});
 
