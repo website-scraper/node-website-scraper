@@ -27,6 +27,17 @@ Maintenance of this project is made possible by all the [contributors](https://g
       <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=scraper_github_sponsorship" target="_blank">Byteful</a> supplies ethical residential, mobile, ISP, and datacenter proxies, plus scraping and AI automation tools. Use code NODESCRAPER10: 10% off residential proxies.
     </td>
   </tr>
+  <tr>
+    <td width="268">
+      <a href="https://www.rapidproxy.io/?ref=scrap" target="_blank" title="RapidProxy — Reliable Proxies for Web Scraping">
+        <img src="https://raw.githubusercontent.com/website-scraper/node-website-scraper/master/images/sponsors/rapidproxy.png" height="100px">
+      </a>
+    </td>
+    <td>
+      Power your website scraping projects with <a href="https://www.rapidproxy.io/?ref=scrap" target="_blank">RapidProxy's</a> 90M+ residential IPs across 195+ countries. Traffic never expires.
+      Get 10% OFF with code RAPID10.
+    </td>
+  </tr>
 </table>
 
 ### Sponsors
