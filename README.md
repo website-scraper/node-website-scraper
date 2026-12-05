@@ -4,20 +4,45 @@
 [![Code Coverage](https://qlty.sh/gh/website-scraper/projects/node-website-scraper/coverage.svg)](https://qlty.sh/gh/website-scraper/projects/node-website-scraper)
 [![Coverage Status](https://coveralls.io/repos/github/website-scraper/node-website-scraper/badge.svg?branch=master)](https://coveralls.io/github/website-scraper/node-website-scraper?branch=master)
 
-
 # website-scraper
-
-[Options](#usage) | [Plugins](#plugins) | [Security](#security) | [Log and debug](#log-and-debug) | [Frequently Asked Questions](https://github.com/website-scraper/node-website-scraper/blob/master/docs/FAQ.md) | [Contributing](https://github.com/website-scraper/node-website-scraper/blob/master/CONTRIBUTING.md) | [Code of Conduct](https://github.com/website-scraper/node-website-scraper/blob/master/CODE_OF_CONDUCT.md)
 
 Download the website to the local directory (including all css, images, js, etc.)
 
-**Note:** by default dynamic websites (where content is loaded by js) may be saved not correctly because `website-scraper` doesn't execute js, it only parses http responses for html and css files. If you need to download a dynamic website take a look at [website-scraper-puppeteer](https://github.com/website-scraper/website-scraper-puppeteer).
+[Options](#usage) | [Plugins](#plugins) | [Security](#security) | [Log and debug](#log-and-debug) | [Frequently Asked Questions](https://github.com/website-scraper/node-website-scraper/blob/master/docs/FAQ.md) | [Contributing](https://github.com/website-scraper/node-website-scraper/blob/master/CONTRIBUTING.md) | [Code of Conduct](https://github.com/website-scraper/node-website-scraper/blob/master/CODE_OF_CONDUCT.md)
 
-## Sponsors
-Maintenance of this project is made possible by all the [contributors](https://github.com/website-scraper/node-website-scraper/graphs/contributors) and [sponsors](https://github.com/sponsors/s0ph1e).
-If you'd like to sponsor this project and have your avatar or company logo appear below [click here](https://github.com/sponsors/s0ph1e). 💖
+## Sponsorship
 
-<!-- sponsors --><a href="https://github.com/aivus"><img src="https:&#x2F;&#x2F;github.com&#x2F;aivus.png" width="60px" alt="User avatar: Illia Antypenko" /></a><a href="https://github.com/swissspidy"><img src="https:&#x2F;&#x2F;github.com&#x2F;swissspidy.png" width="60px" alt="User avatar: Pascal Birchler" /></a><a href="https://github.com/itscarlosrufo"><img src="https:&#x2F;&#x2F;github.com&#x2F;itscarlosrufo.png" width="60px" alt="User avatar: Carlos Rufo" /></a><a href="https://github.com/francescamarano"><img src="https:&#x2F;&#x2F;github.com&#x2F;francescamarano.png" width="60px" alt="User avatar: Francesca Marano" /></a><a href="https://github.com/github"><img src="https:&#x2F;&#x2F;github.com&#x2F;github.png" width="60px" alt="User avatar: GitHub" /></a><a href="https://github.com/Belrestro"><img src="https:&#x2F;&#x2F;github.com&#x2F;Belrestro.png" width="60px" alt="User avatar: Andrew Vorobiov" /></a><a href="https://github.com/Effiezhu"><img src="https:&#x2F;&#x2F;github.com&#x2F;Effiezhu.png" width="60px" alt="User avatar: " /></a><a href="https://github.com/slicemedia"><img src="https:&#x2F;&#x2F;github.com&#x2F;slicemedia.png" width="60px" alt="User avatar: " /></a><!-- sponsors -->
+Maintenance of this project is made possible by all the [contributors](https://github.com/website-scraper/node-website-scraper/graphs/contributors) and [sponsors](https://github.com/sponsors/s0ph1e). If you'd like to sponsor this project and have your logo appear below click [here](https://github.com/sponsors/s0ph1e) 💖
+
+### Platinum sponsors
+
+<table>
+  <tr>
+    <td width="268">
+      <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=scraper_github_sponsorship" target="_blank" title="Ethically sourced residential proxy infrastructure powering web scraping and AI agents">
+        <img src="https://raw.githubusercontent.com/website-scraper/node-website-scraper/6.x/images/sponsors/byteful.svg">
+      </a>
+    </td>
+    <td>
+      <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=scraper_github_sponsorship" target="_blank">Byteful</a> supplies ethical residential, mobile, ISP, and datacenter proxies, plus scraping and AI automation tools. Use code NODESCRAPER10: 10% off residential proxies.
+    </td>
+  </tr>
+  <tr>
+    <td width="268">
+      <a href="https://www.rapidproxy.io/?ref=scrap" target="_blank" title="RapidProxy — Reliable Proxies for Web Scraping">
+        <img src="https://raw.githubusercontent.com/website-scraper/node-website-scraper/6.x/images/sponsors/rapidproxy.png" height="100px">
+      </a>
+    </td>
+    <td>
+      Power your website scraping projects with <a href="https://www.rapidproxy.io/?ref=scrap" target="_blank">RapidProxy's</a> 90M+ residential IPs across 195+ countries. Traffic never expires.
+      Get 10% OFF with code RAPID10.
+    </td>
+  </tr>
+</table>
+
+### Sponsors
+
+<!-- sponsors --><a href="https://github.com/aivus"><img src="https:&#x2F;&#x2F;github.com&#x2F;aivus.png" width="60px" alt="User avatar: Illia Antypenko" /></a><a href="https://github.com/swissspidy"><img src="https:&#x2F;&#x2F;github.com&#x2F;swissspidy.png" width="60px" alt="User avatar: Pascal Birchler" /></a><a href="https://github.com/itscarlosrufo"><img src="https:&#x2F;&#x2F;github.com&#x2F;itscarlosrufo.png" width="60px" alt="User avatar: Carlos Rufo" /></a><a href="https://github.com/francescamarano"><img src="https:&#x2F;&#x2F;github.com&#x2F;francescamarano.png" width="60px" alt="User avatar: Francesca Marano" /></a><a href="https://github.com/github"><img src="https:&#x2F;&#x2F;github.com&#x2F;github.png" width="60px" alt="User avatar: GitHub" /></a><a href="https://github.com/Belrestro"><img src="https:&#x2F;&#x2F;github.com&#x2F;Belrestro.png" width="60px" alt="User avatar: Andrew Vorobiov" /></a><a href="https://github.com/Effiezhu"><img src="https:&#x2F;&#x2F;github.com&#x2F;Effiezhu.png" width="60px" alt="User avatar: " /></a><a href="https://github.com/madebyyusuf"><img src="https:&#x2F;&#x2F;github.com&#x2F;madebyyusuf.png" width="60px" alt="User avatar: Yusuf" /></a><a href="https://github.com/Alex-Byteful"><img src="https:&#x2F;&#x2F;github.com&#x2F;Alex-Byteful.png" width="60px" alt="User avatar: Alex-Byteful" /></a><a href="https://github.com/Proxy-Network-RS"><img src="https:&#x2F;&#x2F;github.com&#x2F;Proxy-Network-RS.png" width="60px" alt="User avatar: Mescent Network Inc" /></a><!-- sponsors -->
 
 ## Requirements
 * nodejs version >= 20.18.1
@@ -42,6 +67,9 @@ const result = await scrape(options);
 // with promise
 scrape(options).then((result) => {});
 ```
+
+**Note:** by default dynamic websites (where content is loaded by js) may not be saved correctly because `website-scraper` doesn't execute js, it only parses http responses for html and css files. If you need to download a dynamic website take a look at [website-scraper-puppeteer](https://github.com/website-scraper/website-scraper-puppeteer).
+
 
 ## options
 * [urls](#urls) - urls to download, *required*
@@ -222,7 +250,7 @@ Plugins allow to extend scraper behaviour
     * [getReference](#getreference)
 
 ##### Built-in plugins
-Scraper has built-in plugins which are used by default if not overwritten with custom plugins. You can find them in [lib/plugins](lib/plugins) directory. Thease plugins are intended for internal use but can be coppied if the behaviour of the plugins needs to be extended / changed.
+Scraper has built-in plugins which are used by default if not overwritten with custom plugins. You can find them in [lib/plugins](lib/plugins) directory. These plugins are intended for internal use but can be copied if the behaviour of the plugins needs to be extended / changed.
 
 ##### Existing plugins
 * [website-scraper-puppeteer](https://github.com/website-scraper/website-scraper-puppeteer) - download dynamic (rendered with js) websites using puppeteer
@@ -232,7 +260,7 @@ Scraper has built-in plugins which are used by default if not overwritten with c
 
 Plugin is object with `.apply` method, can be used to change scraper behavior.
 
-`.apply` method takes one argument - `registerAction` function which allows to add handlers for different actions. Action handlers are functions that are called by scraper on different stages of downloading website. For example `generateFilename` is called to generate filename for resource based on its url, `onResourceError` is called when error occured during requesting/handling/saving resource.
+`.apply` method takes one argument - `registerAction` function which allows to add handlers for different actions. Action handlers are functions that are called by scraper on different stages of downloading website. For example `generateFilename` is called to generate filename for resource based on its url, `onResourceError` is called when error occurred during requesting/handling/saving resource.
 
 You can add multiple plugins which register multiple actions. Plugins will be applied in order they were added to options.
 All actions should be regular or async functions. Scraper will call actions of specific type in order they were added and use result (if supported by action type) from last action call.
@@ -337,7 +365,7 @@ registerAction('afterResponse', ({response}) => {
 	} else {
 		return {
 			body: response.body,
-                        encoding: 'utf8',
+			encoding: 'utf8',
 			metadata: {
 				headers: response.headers,
 				someOtherData: [ 1, 2, 3 ]
@@ -350,7 +378,7 @@ registerAction('afterResponse', ({response}) => {
 ##### onResourceSaved
 Action onResourceSaved is called each time after a resource is saved (to file system or other storage with 'saveResource' action).
 
-Parameters- object which includes:
+Parameters - object which includes:
 * resource - [Resource](https://github.com/website-scraper/node-website-scraper/blob/master/lib/resource.js) object
 
 Scraper ignores the result returned from this action and does not wait until it is resolved
@@ -359,13 +387,13 @@ registerAction('onResourceSaved', ({resource}) => console.log(`Resource ${resour
 ```
 
 ##### onResourceError
-Action onResourceError is called each time when resource's downloading/handling/saving to was failed
+Action onResourceError is called each time a resource's downloading/handling/saving fails
 
-Parameters- object which includes:
+Parameters - object which includes:
 * resource - [Resource](https://github.com/website-scraper/node-website-scraper/blob/master/lib/resource.js) object
 * error - Error object
 
-Scraper ignores result returned from this action and does not wait until it is resolved
+Scraper ignores the result returned from this action and does not wait until it is resolved
 ```javascript
 registerAction('onResourceError', ({resource, error}) => console.log(`Resource ${resource.url} has error ${error}`));
 ```
@@ -385,7 +413,7 @@ If multiple actions `generateFilename` added - scraper will use result from last
 Default plugins which generate filenames: [byType](https://github.com/website-scraper/node-website-scraper/blob/master/lib/plugins/generate-filenamy-by-type-plugin.js), [bySiteStructure](https://github.com/website-scraper/node-website-scraper/blob/master/lib/plugins/generate-filenamy-by-site-structure-plugin.js)
 ```javascript
 // Generate random filename
-const crypto = require('crypto');
+import crypto from 'crypto';
 registerAction('generateFilename', ({resource}) => {
   return {filename: crypto.randomBytes(20).toString('hex')};
 });
