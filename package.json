@@ -5,13 +5,28 @@
   "readmeFilename": "README.md",
   "type": "module",
   "exports": {
-    ".": "./index.mjs",
-    "./defaultOptions": "./lib/config/defaults.js"
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./index.mjs"
+    },
+    "./defaultOptions": {
+      "types": "./types/default-options.d.ts",
+      "default": "./lib/config/defaults.js"
+    }
+  },
+  "types": "./types/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "defaultOptions": [
+        "types/default-options.d.ts"
+      ]
+    }
   },
   "scripts": {
     "test": "c8 --all --reporter=text --reporter=lcov mocha --recursive --timeout 7000 ./test/unit/ ./test/functional",
     "test-e2e": "mocha --timeout 300000 ./test/e2e/*-test.js",
-    "eslint": "eslint lib/** index.mjs"
+    "eslint": "eslint lib/** index.mjs",
+    "test-types": "tsc -p test/types"
   },
   "repository": {
     "type": "git",
@@ -48,16 +63,19 @@
     "srcset": "^5.0.0"
   },
   "devDependencies": {
+    "@types/node": "^20.19.43",
     "c8": "^10.0.0",
     "eslint": "^8.5.0",
     "mocha": "^11.0.1",
     "nock": "^14.0.0",
     "should": "^13.2.3",
-    "sinon": "^21.0.0"
+    "sinon": "^21.0.0",
+    "typescript": "^7.0.2"
   },
   "files": [
     "index.mjs",
-    "lib"
+    "lib",
+    "types"
   ],
   "engines": {
     "node": ">=20.18.1"
