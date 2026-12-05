@@ -15,6 +15,13 @@
     }
   },
   "types": "./types/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "defaultOptions": [
+        "types/default-options.d.ts"
+      ]
+    }
+  },
   "scripts": {
     "test": "c8 --all --reporter=text --reporter=lcov mocha --recursive --timeout 7000 ./test/unit/ ./test/functional",
     "test-e2e": "mocha --timeout 300000 ./test/e2e/*-test.js",

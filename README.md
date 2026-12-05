@@ -68,7 +68,7 @@ const result = await scrape(options);
 scrape(options).then((result) => {});
 ```
 
-TypeScript definitions are included (they need `@types/node` and `moduleResolution` set to `node16`, `nodenext` or `bundler`). `Options`, `Plugin`, `RegisterAction`, `Resource` and the other types can be imported from `website-scraper`:
+TypeScript definitions are included. They require `@types/node` and `moduleResolution` set to `node16`, `nodenext` or `bundler` (needed for got's types used by the `request` option). `Options`, `Plugin`, `RegisterAction`, `Resource` and the other types can be imported from `website-scraper`:
 ```typescript
 import scrape, { type Options, type Plugin } from 'website-scraper';
 ```

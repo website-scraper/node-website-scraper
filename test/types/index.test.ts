@@ -6,7 +6,7 @@ let utilsRef: Utils | undefined;
 class MyPlugin implements Plugin {
 	apply (registerAction: RegisterAction) {
 		registerAction('beforeStart', async ({ options, utils }) => {
-			const dir: string | undefined = options.directory;
+			const dir: string = options.directory;
 			const rel: string = utils.getRelativePath('a/b.html', 'c.css');
 			utilsRef = utils;
 			const merged: { timeout: string } = utils.extend({ timeout: 1 }, { timeout: 'x' });
@@ -75,8 +75,10 @@ scrape({ ...defaultOptions, urls: 'http://example.com', directory: '/tmp/x' });
 
 // @ts-expect-error urls is required
 scrape({ directory: '/tmp/x' });
+// @ts-expect-error directory is required
+scrape({ urls: 'http://example.com' });
 // @ts-expect-error unknown filename generator
-scrape({ urls: 'http://example.com', filenameGenerator: 'unknown' });
+scrape({ urls: 'http://example.com', directory: '/tmp/x', filenameGenerator: 'unknown' });
 
 // Resource is exported as type only, it doesn't exist at runtime
 // @ts-expect-error Resource cannot be used as a value

@@ -80,8 +80,8 @@ export type FilenameGenerator = 'byType' | 'bySiteStructure';
 export interface Options {
 	/** Urls to download. Required. */
 	urls: UrlItem | UrlItem[];
-	/** Path to save files to. Should not exist, it will be created by scraper. Required unless a custom `saveResource` action is used. */
-	directory?: string;
+	/** Path to save files to. Should not exist, it will be created by scraper. Required. */
+	directory: string;
 	/** Resources to download. Defaults to all known resources. */
 	sources?: SourceRule[];
 	/** Follow hyperlinks in html files. Defaults to `false`. */
