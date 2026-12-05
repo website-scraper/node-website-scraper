@@ -49,7 +49,7 @@ const options: Options = {
 	maxFileSize: 500 * 1024,
 	request: { headers: { 'User-Agent': 'test' } },
 	subdirectories: [{ directory: 'img', extensions: ['.jpg'] }],
-	urlFilter: (url) => url.startsWith('http://example.com'),
+	urlFilter: (url) => new URL(url).hostname === 'example.com',
 	filenameGenerator: 'bySiteStructure',
 	requestConcurrency: 2,
 	plugins: [new MyPlugin()],
