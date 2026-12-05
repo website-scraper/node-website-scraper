@@ -1,3 +1,5 @@
+/// <reference types="node" />
+import type { Buffer } from 'node:buffer';
 import type { OptionsInit as GotOptions, Response as GotResponse } from 'got';
 
 /** Type of a resource, detected by mime type or by file extension. */
@@ -6,14 +8,17 @@ export type ResourceType = 'html' | 'css' | 'js';
 /** Encoding used to store the text of a resource and to save it. */
 export type ResourceEncoding = 'binary' | 'utf8' | BufferEncoding;
 
-/** Downloaded resource. Returned by `scrape()` and passed to plugin actions. */
-export declare class Resource {
+/**
+ * Downloaded resource. Returned by `scrape()` and passed to plugin actions.
+ * Type only: the class is not exported at runtime.
+ */
+declare class Resource {
 	constructor (url: string, filename?: string);
 
 	/** Url of the resource. Updated to the final url after redirects. */
 	url: string;
-	/** Path where the resource is saved, relative to `directory`. */
-	filename: string;
+	/** Path where the resource is saved, relative to `directory`. `undefined` until `generateFilename` action set it. */
+	filename: string | undefined;
 	/** Resource type, `null` or `undefined` if it couldn't be detected. */
 	type: ResourceType | null | undefined;
 	/** Depth of the resource, `0` for urls passed in `urls` option. */
@@ -32,7 +37,7 @@ export declare class Resource {
 
 	getUrl (): string;
 	setUrl (url: string): void;
-	getFilename (): string;
+	getFilename (): string | undefined;
 	setFilename (filename: string): void;
 	getText (): string | undefined;
 	setText (text: string): void;
@@ -144,9 +149,9 @@ export interface Utils {
 	normalizeUrl (url: string, options?: Record<string, unknown>): string;
 	urlsEqual (url1: string, url2: string): boolean;
 	isUriSchemaSupported (path: string): boolean;
-	getTypeByMime (mimeType: string): ResourceType | undefined;
-	getTypeByFilename (filename: string): ResourceType | undefined;
-	extend<A extends object, B extends object> (first: A, second?: B): A & B;
+	getTypeByMime (mimeType: string | null | undefined): ResourceType | undefined;
+	getTypeByFilename (filename: string | null | undefined): ResourceType | undefined;
+	extend<A extends object, B extends object = {}> (first: A, second?: B): Omit<A, keyof B> & B;
 	union<T extends object> (first?: T[], second?: T[]): T[];
 	isPlainObject (value: unknown): value is Record<string, unknown>;
 	series<T> (promises: Array<() => T | Promise<T>>): Promise<T[]>;
@@ -175,17 +180,17 @@ export interface AfterResponseResult {
 
 type MaybePromise<T> = T | Promise<T>;
 
-/** Action handlers by action name: parameters each action receives and the result it should return. */
+/** Action handlers by action name: parameters each action receives and the result it should return. Results of actions typed `unknown` are ignored. */
 export interface Actions {
-	beforeStart: (params: { options: NormalizedOptions; utils: Utils }) => MaybePromise<void>;
-	afterFinish: () => MaybePromise<void>;
-	error: (params: { error: Error }) => MaybePromise<void>;
+	beforeStart: (params: { options: NormalizedOptions; utils: Utils }) => unknown;
+	afterFinish: () => unknown;
+	error: (params: { error: Error }) => unknown;
 	beforeRequest: (params: { resource: Resource; requestOptions: GotOptions }) => MaybePromise<{ requestOptions: GotOptions }>;
 	/** Return `null` to skip the resource. */
 	afterResponse: (params: { response: GotResponse<Buffer> }) => MaybePromise<string | Buffer | AfterResponseResult | GotResponse | null>;
-	onResourceSaved: (params: { resource: Resource }) => MaybePromise<void>;
-	onResourceError: (params: { resource: Resource; error: Error }) => MaybePromise<void>;
-	saveResource: (params: { resource: Resource }) => MaybePromise<void>;
+	onResourceSaved: (params: { resource: Resource }) => unknown;
+	onResourceError: (params: { resource: Resource; error: Error }) => unknown;
+	saveResource: (params: { resource: Resource }) => unknown;
 	generateFilename: (params: { resource: Resource; responseData: ResponseData }) => MaybePromise<{ filename: string }>;
 	/** `resource` is `null` for resources which were not downloaded. Return `{reference: null}` to keep the original reference. */
 	getReference: (params: { resource: Resource | null; parentResource: Resource; originalReference: string }) => MaybePromise<{ reference: string | null }>;
@@ -198,6 +203,8 @@ export type RegisterAction = <Name extends ActionName>(name: Name, handler: Acti
 export interface Plugin {
 	apply (registerAction: RegisterAction): void;
 }
+
+export type { Resource };
 
 /** Downloads urls and their resources. Resolves with resources created for `urls` option. */
 declare function scrape (options: Options): Promise<Resource[]>;

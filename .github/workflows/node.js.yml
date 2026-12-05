@@ -39,8 +39,6 @@ jobs:
       - run: npm test
       - run: npm run eslint
         if: ${{ matrix.node-version == '24' && matrix.os == 'ubuntu-latest' }}
-      - run: npm run test-types
-        if: ${{ matrix.node-version == '24' && matrix.os == 'ubuntu-latest' }}
       - name: Coveralls
         if: ${{ matrix.node-version == '24' && matrix.os == 'ubuntu-latest' }}
         uses: coverallsapp/github-action@v2
@@ -52,3 +50,5 @@ jobs:
         with:
           token: ${{ secrets.QLTY_COVERAGE_TOKEN }}
           files: coverage/lcov.info
+      - run: npm run test-types
+        if: ${{ matrix.node-version == '24' && matrix.os == 'ubuntu-latest' }}

@@ -1,11 +1,16 @@
-import scrape, { Resource, type Options, type Plugin, type RegisterAction } from 'website-scraper';
+import scrape, { type Resource, type Options, type Plugin, type RegisterAction, type Utils } from 'website-scraper';
 import defaultOptions from 'website-scraper/defaultOptions';
+
+let utilsRef: Utils | undefined;
 
 class MyPlugin implements Plugin {
 	apply (registerAction: RegisterAction) {
 		registerAction('beforeStart', async ({ options, utils }) => {
 			const dir: string | undefined = options.directory;
 			const rel: string = utils.getRelativePath('a/b.html', 'c.css');
+			utilsRef = utils;
+			const merged: { timeout: string } = utils.extend({ timeout: 1 }, { timeout: 'x' });
+			void merged;
 			void dir; void rel;
 		});
 		registerAction('afterFinish', async () => {});
@@ -22,10 +27,17 @@ class MyPlugin implements Plugin {
 			}
 			return { body: response.body, encoding: 'utf8', metadata: { headers: response.headers } };
 		});
-		registerAction('onResourceSaved', ({ resource }) => console.log(resource.url));
+		const savedUrls: string[] = [];
+		registerAction('onResourceSaved', ({ resource }) => savedUrls.push(resource.url));
+		registerAction('onResourceSaved', async ({ resource }) => savedUrls.push(resource.url));
 		registerAction('onResourceError', ({ resource, error }) => console.log(resource.filename, error));
 		registerAction('saveResource', async ({ resource }) => { resource.getText(); });
-		registerAction('generateFilename', ({ resource, responseData }) => ({ filename: resource.getFilename() + responseData.mimeType }));
+		registerAction('generateFilename', ({ resource, responseData }) => ({ filename: `${resource.getDepth()}.${utilsRef?.getTypeByMime(responseData.mimeType) ?? 'bin'}` }));
+		registerAction('beforeRequest', ({ resource, requestOptions }) => {
+			// @ts-expect-error filename is undefined until generateFilename
+			resource.getFilename().toLowerCase();
+			return { requestOptions };
+		});
 		registerAction('getReference', ({ resource, parentResource, originalReference }) => {
 			if (!resource) {
 				return { reference: parentResource.url + originalReference };
@@ -65,3 +77,7 @@ scrape({ ...defaultOptions, urls: 'http://example.com', directory: '/tmp/x' });
 scrape({ directory: '/tmp/x' });
 // @ts-expect-error unknown filename generator
 scrape({ urls: 'http://example.com', filenameGenerator: 'unknown' });
+
+// Resource is exported as type only, it doesn't exist at runtime
+// @ts-expect-error Resource cannot be used as a value
+void (scrape as unknown instanceof Resource);
