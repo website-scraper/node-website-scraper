@@ -16,6 +16,11 @@ You can modify this behavior by using [website-scraper-existing-directory](https
 
 Keep in mind that saving to existing directory may overwrite your files. Be careful with it!
 
+### Q: Why are `integrity` attributes removed?
+Subresource Integrity hashes bind a specific resource body to a specific URL. When website-scraper downloads a resource and rewrites references in an HTML or CSS file, the saved content may no longer match the original response, and a downloaded subresource may itself have changed because its references were rewritten. Keeping the original `integrity` value can therefore make the browser reject the saved resource.
+
+For this reason, integrity attributes are removed while downloaded content is being processed. If you need to preserve them for resources whose bytes and URLs are unchanged, record the original attributes and reapply them with a plugin only after verifying that neither the resource body nor its reference changed. Do not reuse an old hash for modified content; generate and configure a new hash for the exact saved bytes instead.
+
 ### Q: Why website with javascript is not downloaded correcly?
 By default dynamic websites (where content is loaded by js) may be saved not correctly because `website-scraper` doesn't execute js, it only parses http responses for html and css files. 
 If you need to download dynamic website take a look on [website-scraper-puppeteer](https://github.com/website-scraper/website-scraper-puppeteer) or [website-scraper-phantom](https://github.com/website-scraper/node-website-scraper-phantom). It can handle javascript but scraping will take much more time.
