@@ -14,7 +14,6 @@ permissions:
 jobs:
   test:
     runs-on: ${{ matrix.os }}
-    continue-on-error: ${{ matrix.os == 'macos-latest' }}
     strategy:
       fail-fast: false
       matrix:
@@ -27,8 +26,8 @@ jobs:
           - ubuntu-latest
           - windows-latest
         include:
-          - node-version: 24
-            os: macos-latest
+          - node-version: 26
+            os: macos-26-intel
 
     steps:
       - uses: actions/checkout@v7
