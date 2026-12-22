@@ -116,4 +116,14 @@ describe('FilenameGenerator: bySiteStructure', () => {
 		const r3 = new Resource('http://example.com/path/picture.png?q1=test1&q2=test2');
 		bySiteStructureFilenameGenerator(r3, options).should.equalFileSystemPath('example.com/path/picture_q1=test1&q2=test2.png');
 	});
+
+	it('should not let query strings escape the site directory', () => {
+		const r1 = new Resource('http://example.com/path/picture.png?q=../../../../tmp/evil');
+		bySiteStructureFilenameGenerator(r1, options).should.equalFileSystemPath('example.com/path/picture_q=.._.._.._.._tmp_evil.png');
+
+		const isHtmlMock = sinon.stub().returns(true);
+		const r2 = new Resource('http://example.com/path?q=../../evil');
+		r2.isHtml = isHtmlMock;
+		bySiteStructureFilenameGenerator(r2, options).should.equalFileSystemPath('example.com/path/q=.._.._evil.html');
+	});
 });
