@@ -6,7 +6,7 @@ If you have really large website - scraper tries to download too much pages and 
 I'd suggest to:
 * ensure that you're trying to download only what you need. To track what scraper is doing you can use `debug` [as described in readme](https://github.com/website-scraper/node-website-scraper#log-and-debug)
 * add [urlFilter](https://github.com/website-scraper/node-website-scraper#urlfilter) to filter out resources from other domains
-* decrease [maxRecursiveDepth](https://github.com/website-scraper/node-website-scraper#maxrecursivedepth) to limit dowloaded resources
+* decrease [maxRecursiveDepth](https://github.com/website-scraper/node-website-scraper#maxrecursivedepth) to limit downloaded resources
 * increase memory limit for node process `node --max-old-space-size=8192 app.js // to increase memory 8gb`
 
 ### Q: I'm getting Directory Exists error. Can I save website to existing directory?
@@ -21,7 +21,7 @@ Subresource Integrity hashes bind a specific resource body to a specific URL. Wh
 
 For this reason, integrity attributes are removed while downloaded content is being processed. If you need to preserve them for resources whose bytes and URLs are unchanged, record the original attributes and reapply them with a plugin only after verifying that neither the resource body nor its reference changed. Do not reuse an old hash for modified content; generate and configure a new hash for the exact saved bytes instead.
 
-### Q: Why website with javascript is not downloaded correcly?
+### Q: Why website with javascript is not downloaded correctly?
 By default dynamic websites (where content is loaded by js) may be saved not correctly because `website-scraper` doesn't execute js, it only parses http responses for html and css files. 
 If you need to download dynamic website take a look on [website-scraper-puppeteer](https://github.com/website-scraper/website-scraper-puppeteer) or [website-scraper-phantom](https://github.com/website-scraper/node-website-scraper-phantom). It can handle javascript but scraping will take much more time.
 
