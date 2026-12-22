@@ -6,7 +6,7 @@ If you have really large website - scraper tries to download too much pages and 
 I'd suggest to:
 * ensure that you're trying to download only what you need. To track what scraper is doing you can use `debug` [as described in readme](https://github.com/website-scraper/node-website-scraper#log-and-debug)
 * add [urlFilter](https://github.com/website-scraper/node-website-scraper#urlfilter) to filter out resources from other domains
-* decrease [maxRecursiveDepth](https://github.com/website-scraper/node-website-scraper#maxrecursivedepth) to limit dowloaded resources
+* decrease [maxRecursiveDepth](https://github.com/website-scraper/node-website-scraper#maxrecursivedepth) to limit downloaded resources
 * increase memory limit for node process `node --max-old-space-size=8192 app.js // to increase memory 8gb`
 
 ### Q: I'm getting Directory Exists error. Can I save website to existing directory?
@@ -16,7 +16,7 @@ You can modify this behavior by using [website-scraper-existing-directory](https
 
 Keep in mind that saving to existing directory may overwrite your files. Be careful with it!
 
-### Q: Why website with javascript is not downloaded correcly?
+### Q: Why website with javascript is not downloaded correctly?
 By default dynamic websites (where content is loaded by js) may be saved not correctly because `website-scraper` doesn't execute js, it only parses http responses for html and css files. 
 If you need to download dynamic website take a look on [website-scraper-puppeteer](https://github.com/website-scraper/website-scraper-puppeteer) or [website-scraper-phantom](https://github.com/website-scraper/node-website-scraper-phantom). It can handle javascript but scraping will take much more time.
 
