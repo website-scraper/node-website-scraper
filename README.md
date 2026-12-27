@@ -79,7 +79,7 @@ scrape(options).then((result) => {});
 * [maxRecursiveDepth](#maxrecursivedepth) - maximum depth for hyperlinks
 * [maxDepth](#maxdepth) - maximum depth for all dependencies
 * [maxFileSize](#maxfilesize) - maximum size of a resource in bytes
-* [request](#request) - custom options for http module [got](https://github.com/sindresorhus/got#options)
+* [request](#request) - custom options for http module [got](https://github.com/sindresorhus/got/blob/v16.3.2/documentation/2-options.md#options)
 * [subdirectories](#subdirectories) - subdirectories for file extensions
 * [defaultFilename](#defaultfilename) - filename for index page
 * [prettifyUrls](#prettifyurls) - prettify urls
@@ -159,7 +159,7 @@ scrape({
 ```
 
 #### request
-Object, custom options for http module [got](https://github.com/sindresorhus/got#options) which is used inside website-scraper. Allows to set retries, cookies, userAgent, encoding, etc.
+Object, custom options for http module [got](https://github.com/sindresorhus/got/blob/v16.3.2/documentation/2-options.md#options) which is used inside website-scraper. Allows to set retries, cookies, userAgent, encoding, etc.
 ```javascript
 // use same request options for all resources
 scrape({
@@ -335,9 +335,9 @@ Action beforeRequest is called before requesting resource. You can use it to cus
 
 Parameters - object which includes:
 * resource - [Resource](https://github.com/website-scraper/node-website-scraper/blob/master/lib/resource.js) object
-* requestOptions - default options for http module [got](https://github.com/sindresorhus/got#options) or options returned by previous beforeRequest action call
+* requestOptions - default options for http module [got](https://github.com/sindresorhus/got/blob/v16.3.2/documentation/2-options.md#options) or options returned by previous beforeRequest action call
 
-Should return object which includes custom options for [got](https://github.com/sindresorhus/got#options) module.
+Should return object which includes custom options for [got](https://github.com/sindresorhus/got/blob/v16.3.2/documentation/2-options.md#options) module.
 If multiple actions `beforeRequest` added - scraper will use `requestOptions` from last one.
 ```javascript
 // Add ?myParam=123 to querystring for resource with url 'http://example.com'
@@ -360,7 +360,7 @@ registerAction('beforeRequest', async ({resource, requestOptions}) => {
 Action afterResponse is called after each response, it allows to customize resource or reject its saving.
 
 Parameters - object which includes:
-* response - response object from http module [got](https://github.com/sindresorhus/got#response)
+* response - response object from http module [got](https://github.com/sindresorhus/got/blob/v16.3.2/documentation/3-streams.md#response-2)
 
 Return resolved `Promise` with:
   * object if the resource should be saved, object should contain next properties:
