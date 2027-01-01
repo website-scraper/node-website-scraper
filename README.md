@@ -68,6 +68,11 @@ const result = await scrape(options);
 scrape(options).then((result) => {});
 ```
 
+TypeScript definitions are included. They require `@types/node` and `moduleResolution` set to `node16`, `nodenext` or `bundler` (needed for got's types used by the `request` option). `Options`, `Plugin`, `RegisterAction`, `Resource` and the other types can be imported from `website-scraper`:
+```typescript
+import scrape, { type Options, type Plugin } from 'website-scraper';
+```
+
 **Note:** by default dynamic websites (where content is loaded by js) may not be saved correctly because `website-scraper` doesn't execute js, it only parses http responses for html and css files. If you need to download a dynamic website take a look at [website-scraper-puppeteer](https://github.com/website-scraper/website-scraper-puppeteer).
 
 
